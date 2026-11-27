@@ -895,6 +895,9 @@ window.addEventListener("DOMContentLoaded", async () => {
 
             // 6. Sincroniza com a nuvem em background e atualiza a view
             StorageService.loadFromCloud().then(() => {
+                // Completa envios de fotos que falharam antes (sem bloquear a tela)
+                if (window.JourneyService) JourneyService.syncPhotosToCloud();
+
                 if (window.App && window.Router) {
                     App.refreshTab(Router.currentTab || 'hoje');
                 }

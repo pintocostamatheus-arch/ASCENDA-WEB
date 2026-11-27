@@ -481,7 +481,9 @@ window.StorageService = {
                     journeyPhotos.forEach(row => {
                         if (!row.photo_url) return; // Sem URL na nuvem, nada a restaurar
 
-                        const localPhoto = localJourney.photos.find(p => p.dateISO === row.date);
+                        // Casa pelo id da foto; a data só vale para registros antigos sem local_id
+                        const localPhoto = localJourney.photos.find(p =>
+                            row.local_id ? p.id === row.local_id : p.dateISO === row.date);
 
                         if (localPhoto && !localPhoto.cloudUrl) {
                             // Foto existe localmente mas sem cloudUrl — restaura o link
@@ -496,7 +498,8 @@ window.StorageService = {
                                 weightKg: row.weight_kg || null,
                                 note: row.note || '',
                                 storedInIDB: false, // Não está no IndexedDB deste dispositivo
-                                cloudUrl: row.photo_url
+                                cloudUrl: row.photo_url,
+                                rowSynced: true
                             });
                             journeyUpdated = true;
                         }

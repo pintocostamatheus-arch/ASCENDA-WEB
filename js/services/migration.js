@@ -296,7 +296,7 @@ window.MigrationService = {
                 }));
 
             if (photoRows.length > 0) {
-                const { error } = await SupabaseService.upsert('journey_photos', photoRows, 'user_id,date');
+                const { error } = await SupabaseService.upsert('journey_photos', photoRows, 'user_id,local_id');
                 results.photos = { success: !error, count: photoRows.length };
             }
         }

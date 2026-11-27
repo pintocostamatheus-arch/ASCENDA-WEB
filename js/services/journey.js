@@ -82,7 +82,7 @@ window.JourneyService = {
             if (window.SupabaseService && window.AuthService && AuthService.isLoggedIn()) {
                 const user = await SupabaseService.getUser();
                 if (user && photo && photo.dateISO) {
-                    await SupabaseService.upsert(
+                    const { error } = await SupabaseService.upsert(
                         'journey_photos',
                         {
                             user_id: user.id,
@@ -92,8 +92,17 @@ window.JourneyService = {
                             note: photo.note || '',
                             local_id: id   // Preserva o id real para restauração correta em novos dispositivos
                         },
-                        'user_id,date'
+                        'user_id,local_id'
                     );
+                    // Só marca como registrada se o banco confirmou; senão tenta de novo depois
+                    if (!error) {
+                        const latest = this.get();
+                        const saved = latest.photos.find(p => p.id === id);
+                        if (saved) {
+                            saved.rowSynced = true;
+                            this.save(latest);
+                        }
+                    }
                 }
             }
 
@@ -105,7 +114,7 @@ window.JourneyService = {
 
     /**
      * Sincronização retroativa em background.
-     * Varre todas as fotos sem cloudUrl e tenta enviar para a nuvem.
+     * Varre as fotos sem arquivo na nuvem ou sem registro na tabela e completa o envio.
      * Roda completamente em background com 200ms de intervalo entre uploads
      * para não travar a UI ou sobrecarregar a rede.
      *
@@ -121,8 +130,8 @@ window.JourneyService = {
 
             const journey = this.get();
 
-            // Apenas fotos que existem no IndexedDB e ainda não têm URL na nuvem
-            const pending = journey.photos.filter(p => p.storedInIDB && !p.cloudUrl);
+            // Fotos deste aparelho sem arquivo na nuvem ou sem registro na tabela
+            const pending = journey.photos.filter(p => p.storedInIDB && (!p.cloudUrl || !p.rowSynced));
 
             if (pending.length === 0) {
                 console.log('JourneyService.syncPhotosToCloud: nenhuma foto pendente.');
@@ -133,6 +142,12 @@ window.JourneyService = {
 
             for (const photo of pending) {
                 try {
+                    // Arquivo já enviado: falta só o registro na tabela
+                    if (photo.cloudUrl) {
+                        await this._saveCloudUrl(photo.id, photo.cloudUrl);
+                        continue;
+                    }
+
                     // Recupera blob do IndexedDB
                     const db = await PhotoStorageService.open();
                     const blob = await new Promise((resolve) => {
@@ -250,9 +265,7 @@ window.JourneyService = {
                 const user = await SupabaseService.getUser();
                 if (user) {
                     // 1. Remove linha da tabela journey_photos
-                    if (photo.dateISO) {
-                        await SupabaseService.delete('journey_photos', { user_id: user.id, date: photo.dateISO });
-                    }
+                    await SupabaseService.delete('journey_photos', { user_id: user.id, local_id: id });
 
                     // 2. Remove arquivo do Supabase Storage (APÓS a linha da tabela ser apagada)
                     const filename = `photo_${id}.jpg`;
