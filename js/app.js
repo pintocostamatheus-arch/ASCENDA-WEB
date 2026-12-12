@@ -1052,3 +1052,48 @@ window.addEventListener("DOMContentLoaded", async () => {
         if (window.NotificationService) NotificationService.scheduleAll();
     }
 });
+
+/* ── Barra de abas: "lente" de vidro que desliza até a aba ativa ── */
+(function () {
+    'use strict';
+    function setup() {
+        var inner = document.querySelector('.bottom-nav-inner');
+        if (!inner || inner.querySelector('.nav-lens')) return;
+        var lens = document.createElement('span');
+        lens.className = 'nav-lens';
+        lens.setAttribute('aria-hidden', 'true');
+        inner.insertBefore(lens, inner.firstChild);
+
+        var first = true;
+        function place() {
+            var active = inner.querySelector('.nav-item.active:not(.nav-fab)');
+            if (!active || !active.offsetWidth) { if (lens.classList.contains('on')) lens.classList.remove('on'); return; }
+            if (first) { lens.style.transition = 'none'; }
+            lens.style.width = (active.offsetWidth - 2) + 'px';
+            lens.style.transform = 'translateX(' + (active.offsetLeft + 1) + 'px)';
+            if (!lens.classList.contains('on')) lens.classList.add('on');
+            if (first) {
+                void lens.offsetWidth;
+                lens.style.transition = '';
+                first = false;
+            }
+        }
+        place();
+        new MutationObserver(function (muts) {
+            for (var i = 0; i < muts.length; i++) { if (muts[i].target !== lens) { place(); return; } }
+        }).observe(inner, { attributes: true, attributeFilter: ['class'], subtree: true });
+        if (window.ResizeObserver) new ResizeObserver(function () { first = true; place(); }).observe(inner);
+        window.addEventListener('resize', function () { first = true; place(); });
+
+        // efeito de toque: a lente cresce um pouco enquanto o dedo está na aba
+        inner.addEventListener('pointerdown', function (e) {
+            var it = e.target.closest('.nav-item');
+            if (it && !it.classList.contains('nav-fab')) lens.classList.add('press');
+        });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+            inner.addEventListener(ev, function () { lens.classList.remove('press'); });
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+    else setup();
+})();

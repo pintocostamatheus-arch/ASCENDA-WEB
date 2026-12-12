@@ -40,7 +40,7 @@
     --rd-card-shadow: none;
     --rd-soft: #262A31;
     --rd-track: #2A2E36;
-    --rd-glass: rgba(38, 42, 50, 0.62);
+    --rd-glass: rgba(38, 42, 50, 0.74);
     --rd-glass-border: rgba(255, 255, 255, 0.09);
     --rd-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 26px rgba(0, 0, 0, 0.35);
     --rd-label: #9AA6B6;
@@ -354,60 +354,144 @@
 #app .card-insight.insight-info .insight-icon { background: rgba(59, 130, 246, 0.10); }
 #app .card-insight.insight-info .insight-title { color: #2563EB !important; }
 
-/* ---------- Barra de abas flutuante (vidro) ---------- */
+/* ---------- Barra de abas flutuante (vidro liquido) ---------- */
 @media (max-width: 1023px) {
+    #app .bottom-nav-container::before {
+        content: "";
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        height: calc(env(safe-area-inset-bottom, 0px) + 70px);
+        background: linear-gradient(to top, color-mix(in srgb, var(--bg-page) 80%, transparent), transparent);
+        pointer-events: none;
+        z-index: 0;
+    }
+
     #app .bottom-nav {
-        left: 14px !important;
-        right: 14px !important;
-        bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
+        left: 16px !important;
+        right: 16px !important;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 12px) !important;
         padding-bottom: 0 !important;
-        border-radius: 34px !important;
+        border-radius: 32px !important;
         border: 1px solid var(--rd-glass-border) !important;
-        background: var(--rd-glass) !important;
-        -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-        backdrop-filter: blur(24px) saturate(180%) !important;
-        box-shadow: var(--rd-glass-shadow) !important;
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.40), rgba(255, 255, 255, 0.04) 55%),
+            var(--rd-glass) !important;
+        -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+        backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.95),
+            inset 0 -1px 0 rgba(15, 23, 42, 0.05),
+            0 14px 34px rgba(15, 23, 42, 0.14),
+            0 2px 6px rgba(15, 23, 42, 0.06) !important;
         overflow: visible !important;
     }
 
     #app .bottom-nav-inner {
+        position: relative;
         height: 66px !important;
         padding: 0 8px !important;
+        align-items: center !important;
     }
+
+    /* lente de vidro que desliza ate a aba ativa */
+    #app .nav-lens {
+        position: absolute;
+        left: 0;
+        top: 8px;
+        height: 50px;
+        width: 0;
+        border-radius: 25px;
+        pointer-events: none;
+        opacity: 0;
+        z-index: 0;
+        background:
+            radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 62%),
+            linear-gradient(180deg, rgba(var(--color-primary-rgb), 0.20), rgba(var(--color-primary-rgb), 0.10));
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 1),
+            inset 0 -6px 12px rgba(var(--color-primary-rgb), 0.10),
+            0 6px 16px rgba(var(--color-primary-rgb), 0.22);
+        transition: transform .45s cubic-bezier(.34, 1.25, .5, 1), width .45s cubic-bezier(.34, 1.25, .5, 1), opacity .2s ease, scale .2s ease;
+        will-change: transform;
+    }
+    #app .nav-lens.on { opacity: 1; }
+    #app .nav-lens.press { scale: 1.1 1.14; }
+
+    #app .nav-item { position: relative; z-index: 1; }
 
     #app .nav-item:not(.nav-fab) {
-        border-radius: 22px;
-        padding: 6px 0 !important;
-        margin: 0 2px;
-        font-size: 0.66rem !important;
+        border-radius: 25px;
+        padding: 7px 0 !important;
+        margin: 0 1px;
+        gap: 3px;
+        font-size: 0.68rem !important;
+        font-weight: 600 !important;
+        color: var(--rd-label) !important;
+        opacity: 0.92 !important;
+        background: transparent !important;
+        transition: color .25s ease;
     }
 
-    #app .nav-item:not(.nav-fab)::before {
-        display: none !important;
-    }
+    #app .nav-item:not(.nav-fab)::before { display: none !important; }
 
     #app .nav-item.active:not(.nav-fab) {
-        background: var(--rd-primary-soft) !important;
+        background: transparent !important;
         color: var(--color-primary) !important;
+        opacity: 1 !important;
     }
+
+    #app .nav-item.active:not(.nav-fab) span { font-weight: 700 !important; }
 
     #app .nav-item svg {
-        width: 23px !important;
-        height: 23px !important;
+        width: 22px !important;
+        height: 22px !important;
+        transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
     }
+    #app .nav-item.active:not(.nav-fab) svg { transform: translateY(-1px) scale(1.1); }
 
+    /* botao de adicionar: gota de vidro colorido, no centro da barra */
     #app .nav-fab {
-        width: 58px !important;
-        height: 58px !important;
+        width: 52px !important;
+        height: 52px !important;
+        min-width: 52px !important;
+        max-width: 52px !important;
+        flex: 0 0 52px !important;
+        padding: 0 !important;
+        margin: 0 6px !important;
         border-radius: 50% !important;
-        margin: -22px 6px 0 !important;
-        background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--color-primary) 72%, #fff), color-mix(in srgb, var(--color-primary) 82%, #000)) !important;
-        box-shadow: 0 8px 22px rgba(var(--color-primary-rgb), 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.12) !important;
+        color: #fff !important;
+        background:
+            radial-gradient(90% 70% at 50% 0%, rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0) 70%),
+            linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 88%, #fff), color-mix(in srgb, var(--color-primary) 92%, #000)) !important;
+        border: 1px solid rgba(255, 255, 255, 0.55) !important;
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.55),
+            0 8px 18px rgba(var(--color-primary-rgb), 0.34) !important;
+        transition: transform .2s cubic-bezier(.34, 1.56, .64, 1);
     }
+    #app .nav-fab:active { transform: scale(0.92); }
+    #app .nav-fab svg { width: 24px !important; height: 24px !important; }
+    [data-theme="dark"] #app .nav-fab { color: #0B1F17 !important; }
 
-    #app .nav-fab svg {
-        width: 26px !important;
-        height: 26px !important;
+    /* tema escuro: vidro fumê */
+    [data-theme="dark"] #app .bottom-nav {
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.0) 55%),
+            var(--rd-glass) !important;
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.20),
+            inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+            0 14px 34px rgba(0, 0, 0, 0.45) !important;
+    }
+    [data-theme="dark"] #app .nav-lens {
+        background:
+            radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 62%),
+            linear-gradient(180deg, rgba(var(--color-primary-rgb), 0.28), rgba(var(--color-primary-rgb), 0.14));
+        border-color: rgba(255, 255, 255, 0.16);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.3),
+            0 6px 16px rgba(var(--color-primary-rgb), 0.20);
     }
 }
 
