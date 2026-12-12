@@ -424,6 +424,20 @@ window.App = {
                     if (elProg) elProg.parentElement.style.display = 'none';
                 }
 
+                // Curva recente de peso (últimos registros)
+                const elSpark = document.getElementById('today-weight-spark');
+                if (elSpark) {
+                    const recent = weights.slice(-10).map(w => w.weightKg);
+                    if (recent.length >= 2) {
+                        const mn = Math.min(...recent), mx = Math.max(...recent);
+                        const span = (mx - mn) || 1;
+                        const pts = recent.map((v, i) => `${(i / (recent.length - 1) * 100).toFixed(1)},${(4 + (1 - (v - mn) / span) * 32).toFixed(1)}`);
+                        elSpark.innerHTML = `<polyline points="${pts.join(' ')} 100,40 0,40" class="ws-area"/><polyline points="${pts.join(' ')}" class="ws-line"/>`;
+                    } else {
+                        elSpark.innerHTML = '';
+                    }
+                }
+
                 // IMC: quanto falta para a faixa saudável
                 const elBmiHint = document.getElementById('bmi-hint');
                 if (elBmiHint && profile.heightCm) {
@@ -461,6 +475,7 @@ window.App = {
             setLabel('fiber-goal', fiberTarget);
 
             this.updateDashboardInjectionCard();
+            this.renderHojeBento();
             this.renderMedicationLevel();
             this.renderWeightZoneInsight();
             this.renderEscalationSuggestion();
@@ -471,6 +486,41 @@ window.App = {
             if (tabHoje) tabHoje.classList.remove('skeleton-active');
         } catch (e) {
             console.error('Error refreshing dashboard:', e);
+        }
+    },
+
+    // Redesign 2026: ciclo da dose e nível estimado dentro do card roxo
+    renderHojeBento() {
+        try {
+            const elCycle = document.getElementById('dose-cycle');
+            if (!elCycle) return;
+            const last = window.DoseService ? DoseService.getLastInjection() : null;
+            if (!last) { elCycle.hidden = true; return; }
+
+            const schedule = DoseService.getSchedule();
+            const interval = (schedule && schedule.intervalDays) ? parseInt(schedule.intervalDays) : 7;
+            const lastDate = new Date((last.dateISO || last.date) + 'T12:00:00');
+            const today = new Date(DateService.today() + 'T12:00:00');
+            const elapsed = Math.max(0, Math.round((today - lastDate) / 86400000));
+            const overdue = elapsed > interval;
+            const filled = Math.min(elapsed, interval);
+
+            let level = null;
+            const data = window.MedicationLevelService ? MedicationLevelService.getCurrentLevel() : null;
+            if (data) level = Math.max(0, Math.min(100, Math.round(data.level)));
+
+            let html = '<div class="dc-track">';
+            for (let i = 0; i < interval && i < 31; i++) {
+                html += `<i class="${i < filled ? 'on' : ''}"></i>`;
+            }
+            html += '</div><div class="dc-label">';
+            html += overdue ? `<span>Intervalo de ${interval} dias encerrado</span>` : `<span>Dia ${Math.max(1, elapsed)} de ${interval}</span>`;
+            if (level !== null) html += `<span>Nível estimado ${level}%</span>`;
+            html += '</div>';
+            elCycle.innerHTML = html;
+            elCycle.hidden = false;
+        } catch (e) {
+            console.warn('renderHojeBento:', e);
         }
     },
 

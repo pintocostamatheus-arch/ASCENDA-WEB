@@ -122,45 +122,45 @@ const JourneyController = {
 
         return [
 
-            { title: 'O Início', shortTitle: 'Início', desc: 'Primeira dose registrada no app', icon: '🌱', active: stats.injections >= 1 },
+            { title: 'O Início', shortTitle: 'Início', desc: 'Primeira dose registrada no app', icon: '🌱', active: stats.injections >= 1, p: [stats.injections, 1] },
 
-            { title: 'Primeira Pesagem', shortTitle: '1º Peso', desc: 'Primeiro peso registrado', icon: '⚖️', active: weights.length >= 1 },
+            { title: 'Primeira Pesagem', shortTitle: '1º Peso', desc: 'Primeiro peso registrado', icon: '⚖️', active: weights.length >= 1, p: [weights.length, 1] },
 
-            { title: 'Memória Visual', shortTitle: '1ª Foto', desc: 'Primeira foto da jornada adicionada', icon: '📸', active: photos >= 1 },
+            { title: 'Memória Visual', shortTitle: '1ª Foto', desc: 'Primeira foto da jornada adicionada', icon: '📸', active: photos >= 1, p: [photos, 1] },
 
-            { title: 'Uma Semana', shortTitle: '7 Dias', desc: '7 dias de jornada ativa', icon: '🔥', active: stats.days >= 7 },
+            { title: 'Uma Semana', shortTitle: '7 Dias', desc: '7 dias de jornada ativa', icon: '🔥', active: stats.days >= 7, p: [stats.days, 7] },
 
-            { title: 'Hábito Água', shortTitle: 'Hidratado', desc: '3 dias consecutivos batendo meta de água', icon: '💧', active: waterStreak >= 3 },
+            { title: 'Hábito Água', shortTitle: 'Hidratado', desc: '3 dias consecutivos batendo meta de água', icon: '💧', active: waterStreak >= 3, p: [waterStreak, 3] },
 
-            { title: 'Hábito Proteína', shortTitle: 'Nutrido', desc: '3 dias consecutivos batendo meta de proteína', icon: '🥩', active: proteinStreak >= 3 },
+            { title: 'Hábito Proteína', shortTitle: 'Nutrido', desc: '3 dias consecutivos batendo meta de proteína', icon: '🥩', active: proteinStreak >= 3, p: [proteinStreak, 3] },
 
-            { title: 'Hábito Fibra', shortTitle: 'Fibra Ok', desc: '3 dias consecutivos batendo meta de fibra', icon: '🥗', active: fiberStreak >= 3 },
+            { title: 'Hábito Fibra', shortTitle: 'Fibra Ok', desc: '3 dias consecutivos batendo meta de fibra', icon: '🥗', active: fiberStreak >= 3, p: [fiberStreak, 3] },
 
-            { title: 'Primeiro Kilo', shortTitle: '-1 kg', desc: 'Primeiro quilograma perdido', icon: '📉', active: parseFloat(stats.weightLoss) >= 1 },
+            { title: 'Primeiro Kilo', shortTitle: '-1 kg', desc: 'Primeiro quilograma perdido', icon: '📉', active: parseFloat(stats.weightLoss) >= 1, p: [parseFloat(stats.weightLoss), 1] },
 
-            { title: '5ª Dose', shortTitle: '5 Doses', desc: 'Quinta aplicação registrada', icon: '💉', active: stats.injections >= 5 },
+            { title: '5ª Dose', shortTitle: '5 Doses', desc: 'Quinta aplicação registrada', icon: '💉', active: stats.injections >= 5, p: [stats.injections, 5] },
 
-            { title: 'Um Mês', shortTitle: '30 Dias', desc: '30 dias de tratamento ativo', icon: '💎', active: stats.days >= 30 },
+            { title: 'Um Mês', shortTitle: '30 Dias', desc: '30 dias de tratamento ativo', icon: '💎', active: stats.days >= 30, p: [stats.days, 30] },
 
-            { title: 'Corpo Mapeado', shortTitle: '1ª Medida', desc: 'Primeiras medidas corporais registradas', icon: '📏', active: measurements >= 1 },
+            { title: 'Corpo Mapeado', shortTitle: '1ª Medida', desc: 'Primeiras medidas corporais registradas', icon: '📏', active: measurements >= 1, p: [measurements, 1] },
 
-            { title: 'Hidratação Total', shortTitle: 'Água 7d', desc: '7 dias seguidos batendo meta de água', icon: '🌊', active: waterStreak >= 7 },
+            { title: 'Hidratação Total', shortTitle: 'Água 7d', desc: '7 dias seguidos batendo meta de água', icon: '🌊', active: waterStreak >= 7, p: [waterStreak, 7] },
 
-            { title: '5% Conquistados', shortTitle: '-5%', desc: '5% do peso inicial perdido', icon: '🎯', active: weightPercent >= 5 },
+            { title: '5% Conquistados', shortTitle: '-5%', desc: '5% do peso inicial perdido', icon: '🎯', active: weightPercent >= 5, p: [weightPercent, 5] },
 
-            { title: '10ª Dose', shortTitle: '10 Doses', desc: 'Décima aplicação registrada', icon: '💊', active: stats.injections >= 10 },
+            { title: '10ª Dose', shortTitle: '10 Doses', desc: 'Décima aplicação registrada', icon: '💊', active: stats.injections >= 10, p: [stats.injections, 10] },
 
-            { title: 'Rastreador Dedicado', shortTitle: 'Dedicado', desc: '60 dias usando o Ascenda', icon: '🏅', active: stats.days >= 60 },
+            { title: 'Rastreador Dedicado', shortTitle: 'Dedicado', desc: '60 dias usando o Ascenda', icon: '🏅', active: stats.days >= 60, p: [stats.days, 60] },
 
-            { title: '10% Conquistados', shortTitle: '-10%', desc: '10% do peso inicial perdido', icon: '⭐', active: weightPercent >= 10 },
+            { title: '10% Conquistados', shortTitle: '-10%', desc: '10% do peso inicial perdido', icon: '⭐', active: weightPercent >= 10, p: [weightPercent, 10] },
 
-            { title: 'Três Meses', shortTitle: '3 Meses', desc: '90 dias de transformação contínua', icon: '🏆', active: stats.days >= 90 },
+            { title: 'Três Meses', shortTitle: '3 Meses', desc: '90 dias de transformação contínua', icon: '🏆', active: stats.days >= 90, p: [stats.days, 90] },
 
-            { title: 'Álbum da Jornada', shortTitle: '3 Fotos', desc: 'Três registros fotográficos da jornada', icon: '🖼️', active: photos >= 3 },
+            { title: 'Álbum da Jornada', shortTitle: '3 Fotos', desc: 'Três registros fotográficos da jornada', icon: '🖼️', active: photos >= 3, p: [photos, 3] },
 
-            { title: '15% Conquistados', shortTitle: '-15%', desc: '15% do peso inicial perdido', icon: '🚀', active: weightPercent >= 15 },
+            { title: '15% Conquistados', shortTitle: '-15%', desc: '15% do peso inicial perdido', icon: '🚀', active: weightPercent >= 15, p: [weightPercent, 15] },
 
-            { title: 'Guerreiro GLP-1', shortTitle: '6 Meses', desc: '180 dias de dedicação ao tratamento', icon: '👑', active: stats.days >= 180 },
+            { title: 'Guerreiro GLP-1', shortTitle: '6 Meses', desc: '180 dias de dedicação ao tratamento', icon: '👑', active: stats.days >= 180, p: [stats.days, 180] },
 
         ];
 
@@ -180,17 +180,58 @@ const JourneyController = {
 
 
 
-        scroller.innerHTML = milestones.map(m => `
+        // Redesign 2026: trilha de subida com próximo marco e medalhas
+        const total = milestones.length;
+        const done = milestones.filter(m => m.active).length;
+        const pct = total ? done / total : 0;
+        const pending = milestones.filter(m => !m.active).map(m => {
+            const cur = Array.isArray(m.p) ? Math.max(0, parseFloat(m.p[0]) || 0) : 0;
+            const goal = Array.isArray(m.p) ? parseFloat(m.p[1]) || 1 : 1;
+            return { ...m, cur, goal, ratio: Math.min(1, cur / goal) };
+        }).sort((a, b) => b.ratio - a.ratio);
+        const next = pending[0];
+        const esc = (t) => (window.SecurityUtils ? SecurityUtils.escapeHTML(String(t)) : String(t));
+        const fmt = (v) => (Math.round(v * 10) / 10).toString().replace('.', ',');
 
-    <div class="milestone-badge-v12 ${m.active ? 'active' : 'locked'}">
+        const ridge = 'M0 64 L22 50 L36 56 L58 34 L74 42 L98 16 L112 26 L128 8 L146 30 L168 22 L200 64 Z';
+        const header = `
+            <div class="ms-summit-v26">
+                <div class="ms-count-v26">
+                    <div class="ms-num-v26">${done}<span>/${total}</span></div>
+                    <div class="ms-cap-v26">marcos conquistados</div>
+                </div>
+                <svg class="ms-ridge-v26" viewBox="0 0 200 64" preserveAspectRatio="none" aria-hidden="true">
+                    <defs><clipPath id="ms-clip"><rect x="0" y="0" width="${(pct * 200).toFixed(1)}" height="64"/></clipPath></defs>
+                    <path class="ms-ridge-bg" d="${ridge}"/>
+                    <path class="ms-ridge-fill" d="${ridge}" clip-path="url(#ms-clip)"/>
+                    <path class="ms-flag" d="M128 8 V-4 L138 0 L128 4"/>
+                </svg>
+            </div>`;
 
-                <div class="m-icon">${m.icon}</div>
+        const nextHtml = next ? `
+            <div class="ms-next-v26">
+                <div class="ms-next-icon-v26">${next.icon}</div>
+                <div class="ms-next-body-v26">
+                    <div class="ms-next-cap-v26">Próximo marco</div>
+                    <div class="ms-next-title-v26">${esc(next.title)}</div>
+                    <div class="ms-bar-v26"><i style="width:${(next.ratio * 100).toFixed(0)}%"></i></div>
+                    <div class="ms-next-meta-v26"><span>${esc(next.desc)}</span><span>${fmt(Math.min(next.cur, next.goal))} de ${fmt(next.goal)}</span></div>
+                </div>
+            </div>` : `
+            <div class="ms-next-v26 ms-all-done-v26">
+                <div class="ms-next-icon-v26">🏔️</div>
+                <div class="ms-next-body-v26"><div class="ms-next-title-v26">Todos os marcos conquistados</div></div>
+            </div>`;
 
-                <div class="m-title">${m.shortTitle}</div>
+        const earned = milestones.filter(m => m.active);
+        const shelf = [...earned.slice(-6).reverse(), ...pending.slice(0, 3)];
+        const medals = shelf.map(m => `
+            <div class="ms-medal-v26 ${m.active ? 'active' : 'locked'}" title="${esc(m.desc)}">
+                <div class="ms-medal-ring-v26"><span>${m.icon}</span></div>
+                <div class="ms-medal-name-v26">${esc(m.shortTitle)}</div>
+            </div>`).join('');
 
-            </div>
-
-    `).join('');
+        scroller.innerHTML = header + nextHtml + `<div class="ms-shelf-v26">${medals}</div>`;
 
     },
 

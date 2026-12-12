@@ -487,33 +487,6 @@
 
             <!-- ═══════ TAB: HOJE (Dashboard) ═══════ -->
             <section class="tab-section active skeleton-active" id="tab-hoje">
-                <!-- Weight Card -->
-                <div class="card card-weight card-weight-v11" id="card-weight-dashboard"
-                    onclick="Router.navigate('peso')" style="cursor: pointer;">
-                    <div class="card-header">
-                        <span class="card-label">PESO ATUAL</span>
-                        <svg class="card-icon" width="24" height="24">
-                            <use href="#icon-scale"></use>
-                        </svg>
-                    </div>
-                    <div class="skeleton-ph">
-                        <div class="skeleton skeleton-value"></div>
-                        <div class="skeleton skeleton-text-sm"></div>
-                    </div>
-                    <div class="card-value-group" style="display: flex; align-items: baseline; gap: 12px;">
-                        <div class="card-value" id="today-weight">-- kg</div>
-                        <button class="btn-weight-mini" id="btn-register-weight" aria-label="Registrar Peso">
-                            <svg width="14" height="14">
-                                <use href="#icon-plus"></use>
-                            </svg>
-                        </button>
-                    </div>
-                    <div class="card-sub" id="today-weight-change"
-                        style="color: #FFFFFF !important; opacity: 1 !important; font-weight: 600;">--</div>
-                    <div class="weight-goal-bar-v26"><i id="today-weight-progress"></i></div>
-                    <div class="card-meta weight-goal-row-v26"><span id="today-weight-start"></span><span id="today-weight-pct"></span><span>Meta <span id="today-weight-goal">-- kg</span></span></div>
-                </div>
-
                 <!-- Injection Card (Hero) - PURPLE - COMPACT -->
                 <div class="card card-hero card-injection-v10" onclick="Router.navigate('injecoes')"
                     style="cursor: pointer;">
@@ -529,6 +502,7 @@
                         <span class="injection-days-v10" id="next-injection-days-v10">--</span>
                     </div>
                     <div class="injection-date-v10" id="next-injection-date-v10">--</div>
+                    <div class="dose-cycle-v26" id="dose-cycle" aria-hidden="true"></div>
                     <div class="inj-actions-v26">
                         <button type="button" class="inj-btn-v26 inj-btn-primary-v26" id="btn-hoje-register"
                             onclick="event.stopPropagation(); App.openRegisterFromHoje && App.openRegisterFromHoje();">
@@ -547,7 +521,47 @@
                         <span class="drug-dose-v10" id="next-injection-dose-v10">-- mg</span>
                     </div>
                 </div>
-
+                <!-- Peso + IMC em um card só (redesign 2026) -->
+                <div class="card card-weight-calm-v26" id="card-weight-dashboard"
+                    onclick="Router.navigate('peso')" style="cursor: pointer;">
+                    <div class="wc-top-v26">
+                        <div class="wc-main-v26">
+                            <span class="card-label">PESO ATUAL</span>
+                            <div class="card-value-group">
+                                <div class="card-value" id="today-weight">-- kg</div>
+                                <button class="btn-weight-mini" id="btn-register-weight" aria-label="Registrar Peso">
+                                    <svg width="14" height="14">
+                                        <use href="#icon-plus"></use>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="card-sub" id="today-weight-change">--</div>
+                        </div>
+                        <svg class="weight-spark-v26" id="today-weight-spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+                    </div>
+                    <div class="weight-goal-bar-v26"><i id="today-weight-progress"></i></div>
+                    <div class="card-meta weight-goal-row-v26"><span id="today-weight-start"></span><span id="today-weight-pct"></span><span>Meta <span id="today-weight-goal">-- kg</span></span></div>
+                    <div class="wc-bmi-v26">
+                        <div class="wc-bmi-head-v26">
+                            <span class="wc-bmi-label-v26">IMC <b id="today-bmi">--</b></span>
+                            <span class="bmi-stage-badge" id="bmi-stage-badge">--</span>
+                        </div>
+                        <div class="bmi-bar-premium">
+                            <div class="bmi-segment bmi-under"></div>
+                            <div class="bmi-segment bmi-normal"></div>
+                            <div class="bmi-segment bmi-over"></div>
+                            <div class="bmi-segment bmi-obese1"></div>
+                            <div class="bmi-segment bmi-obese2"></div>
+                            <div class="bmi-segment bmi-obese3"></div>
+                            <div class="bmi-indicator-premium" id="bmi-indicator">
+                                <svg width="10" height="8" viewBox="0 0 12 10" fill="currentColor">
+                                    <path d="M6 10L0 0H12L6 10Z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="bmi-hint-v26" id="bmi-hint"></div>
+                    </div>
+                </div>
                 <!-- Clinical Analysis Card (Dynamic) -->
                 <div class="card card-clinical-analysis" style="text-align: left !important;">
                     <div class="card-header"
@@ -639,36 +653,6 @@
                                 </svg>
                             </button>
                         </div>
-                    </div>
-                </div>
-
-                <!-- BMI Card Redesign (Premium) -->
-                <!-- BMI Card (Compact Row Style) -->
-                <div class="card card-bmi-premium">
-                    <div class="bmi-header-row">
-                        <div class="bmi-title">IMC</div>
-                        <div class="bmi-value-text" id="today-bmi">--</div>
-                    </div>
-
-                    <div class="bmi-gauge-premium">
-                        <div class="bmi-bar-premium">
-                            <div class="bmi-segment bmi-under"></div>
-                            <div class="bmi-segment bmi-normal"></div>
-                            <div class="bmi-segment bmi-over"></div>
-                            <div class="bmi-segment bmi-obese1"></div>
-                            <div class="bmi-segment bmi-obese2"></div>
-                            <div class="bmi-segment bmi-obese3"></div>
-                            <div class="bmi-indicator-premium" id="bmi-indicator">
-                                <svg width="10" height="8" viewBox="0 0 12 10" fill="currentColor">
-                                    <path d="M6 10L0 0H12L6 10Z" />
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bmi-footer-row">
-                        <div class="bmi-hint-v26" id="bmi-hint"></div>
-                        <div class="bmi-stage-badge" id="bmi-stage-badge">--</div>
                     </div>
                 </div>
 
@@ -2521,7 +2505,7 @@
          ═══════════════════════════════════════════ -->
     <link rel="stylesheet" href="css/help-tab.css">
     <link rel="stylesheet" href="css/medical-dark.css?v=5">
-    <link rel="stylesheet" href="css/redesign-2026.css?v=1">
+    <link rel="stylesheet" href="css/redesign-2026.css?v=2">
     <div class="modal-overlay hidden" id="modal-onboarding">
         <!-- Background Blobs -->
         <div class="md-blob md-blob-emerald"></div>

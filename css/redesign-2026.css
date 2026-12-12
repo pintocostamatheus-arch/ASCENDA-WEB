@@ -16,7 +16,12 @@
     --rd-glass-border: rgba(255, 255, 255, 0.95);
     --rd-glass-shadow: inset 0 1px 0 #fff, 0 8px 28px rgba(15, 23, 42, 0.12), 0 0 0 0.5px rgba(15, 23, 42, 0.06);
     --rd-label: #64748B;
-    --rd-btn-gradient: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    --rd-btn-gradient: linear-gradient(135deg, var(--color-primary) 0%, color-mix(in srgb, var(--color-primary) 78%, #000) 100%);
+    --rd-primary-soft: rgba(var(--color-primary-rgb), 0.12);
+}
+
+[data-theme="light"],
+:root:not([data-theme]) {
     --card-injection-gradient: radial-gradient(120% 90% at 100% 0%, #A78BFA 0%, rgba(167, 139, 250, 0) 55%), linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
     --card-weight-gradient: radial-gradient(120% 90% at 100% 0%, #34D399 0%, rgba(52, 211, 153, 0) 55%), linear-gradient(135deg, #059669 0%, #10B981 100%);
 }
@@ -263,8 +268,8 @@
     width: 24px !important;
     height: 24px !important;
     border-radius: 50% !important;
-    background: rgba(16, 185, 129, 0.12) !important;
-    color: #10B981 !important;
+    background: var(--rd-primary-soft) !important;
+    color: var(--color-primary) !important;
     border: none !important;
 }
 
@@ -314,7 +319,7 @@
     width: 38px;
     height: 38px;
     border-radius: 12px;
-    background: rgba(16, 185, 129, 0.10);
+    background: var(--rd-primary-soft);
     display: flex !important;
     align-items: center;
     justify-content: center;
@@ -327,11 +332,9 @@
     font-weight: 700 !important;
     letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: #059669 !important;
+    color: var(--color-primary) !important;
     align-self: end;
 }
-
-[data-theme="dark"] #app .card-insight .insight-title { color: #34D399 !important; }
 
 #app .card-insight .insight-text {
     grid-column: 2;
@@ -384,13 +387,8 @@
     }
 
     #app .nav-item.active:not(.nav-fab) {
-        background: rgba(16, 185, 129, 0.12) !important;
-        color: #10B981 !important;
-    }
-
-    [data-theme="dark"] #app .nav-item.active:not(.nav-fab) {
-        background: rgba(52, 211, 153, 0.14) !important;
-        color: #34D399 !important;
+        background: var(--rd-primary-soft) !important;
+        color: var(--color-primary) !important;
     }
 
     #app .nav-item svg {
@@ -403,8 +401,8 @@
         height: 58px !important;
         border-radius: 50% !important;
         margin: -22px 6px 0 !important;
-        background: radial-gradient(circle at 50% 30%, #2DD4A0, #059669) !important;
-        box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.12) !important;
+        background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--color-primary) 72%, #fff), color-mix(in srgb, var(--color-primary) 82%, #000)) !important;
+        box-shadow: 0 8px 22px rgba(var(--color-primary-rgb), 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.12) !important;
     }
 
     #app .nav-fab svg {
@@ -419,7 +417,7 @@
     border: none !important;
     border-radius: 16px !important;
     font-weight: 700 !important;
-    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 8px 20px rgba(var(--color-primary-rgb), 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
 }
 
 #app .btn-secondary {
@@ -467,7 +465,7 @@
 }
 
 #app .input-field:focus {
-    border-color: #10B981 !important;
+    border-color: var(--color-primary) !important;
     background: var(--bg-surface) !important;
 }
 
@@ -501,8 +499,8 @@
 }
 
 #app .rotation-tile.suggested {
-    background: rgba(16, 185, 129, 0.08) !important;
-    border: 1.5px solid #10B981 !important;
+    background: rgba(var(--color-primary-rgb), 0.08) !important;
+    border: 1.5px solid var(--color-primary) !important;
 }
 
 #app .injection-item {
@@ -614,7 +612,7 @@
 }
 
 #app .mobile-toggle-list input[type="checkbox"]:checked {
-    background: #10B981;
+    background: var(--color-primary);
 }
 
 #app .mobile-toggle-list input[type="checkbox"]:checked::after {
@@ -715,4 +713,435 @@
 /* Jornada: moldura das fotos clara */
 #app .comp-card img {
     background: transparent;
+}
+
+
+/* Ciclo da dose dentro do card roxo */
+.dose-cycle-v26 {
+    margin-top: 12px;
+}
+
+.dose-cycle-v26 .dc-track {
+    display: flex;
+    gap: 4px;
+}
+
+.dose-cycle-v26 .dc-track i {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.dose-cycle-v26 .dc-track i.on {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+
+.dose-cycle-v26 .dc-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 600;
+    opacity: 0.85;
+    margin-top: 6px;
+}
+
+/* ============ Marcos: trilha de subida ============ */
+#app #journey-milestones-scroller.journey-milestones-v12 {
+    display: block !important;
+    overflow: visible !important;
+    padding: 0 !important;
+}
+
+.ms-summit-v26 {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--rd-card-border);
+    box-shadow: var(--rd-card-shadow);
+    border-radius: 24px 24px 0 0;
+    padding: 18px 18px 0;
+    overflow: hidden;
+}
+
+.ms-count-v26 {
+    padding-bottom: 16px;
+    flex: none;
+}
+
+.ms-num-v26 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.ms-num-v26 span {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.ms-cap-v26 {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.ms-ridge-v26 {
+    flex: 1;
+    height: 72px;
+    overflow: visible;
+}
+
+.ms-ridge-bg {
+    fill: var(--rd-track);
+}
+
+.ms-ridge-fill {
+    fill: var(--color-primary);
+    opacity: 0.9;
+}
+
+.ms-flag {
+    fill: #F59E0B;
+    stroke: var(--text-muted);
+    stroke-width: 1.4;
+}
+
+.ms-next-v26 {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--bg-surface);
+    border: 1px solid var(--rd-card-border);
+    border-top: none;
+    box-shadow: var(--rd-card-shadow);
+    border-radius: 0 0 24px 24px;
+    padding: 14px 18px 16px;
+}
+
+.ms-next-icon-v26 {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    background: var(--rd-primary-soft);
+}
+
+.ms-next-body-v26 {
+    flex: 1;
+    min-width: 0;
+}
+
+.ms-next-cap-v26 {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+.ms-next-title-v26 {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-top: 2px;
+}
+
+.ms-bar-v26 {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--rd-track);
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.ms-bar-v26 i {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--rd-btn-gradient);
+}
+
+.ms-next-meta-v26 {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+.ms-next-meta-v26 span:last-child {
+    white-space: nowrap;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.ms-shelf-v26 {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 14px 2px 6px;
+    scrollbar-width: none;
+}
+
+.ms-shelf-v26::-webkit-scrollbar {
+    display: none;
+}
+
+.ms-medal-v26 {
+    flex: none;
+    width: 70px;
+    text-align: center;
+}
+
+.ms-medal-ring-v26 {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto;
+    border-radius: 50%;
+    padding: 3px;
+    background: conic-gradient(from 210deg, var(--color-primary), #F59E0B, var(--color-primary));
+}
+
+.ms-medal-ring-v26 span {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--bg-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+}
+
+.ms-medal-v26.locked .ms-medal-ring-v26 {
+    background: var(--rd-track);
+}
+
+.ms-medal-v26.locked .ms-medal-ring-v26 span {
+    filter: grayscale(1);
+    opacity: 0.45;
+}
+
+.ms-medal-name-v26 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-top: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ms-medal-v26.locked .ms-medal-name-v26 {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* ============ Hoje mais calma: um destaque só ============ */
+
+/* Peso + IMC: card claro, sem degradê */
+#app .card-weight-calm-v26 {
+    padding: 16px 18px !important;
+}
+
+.wc-top-v26 {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.wc-main-v26 {
+    min-width: 0;
+}
+
+#app .card-weight-calm-v26 .card-value-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+#app .card-weight-calm-v26 .card-value {
+    font-size: 2.25rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1.05 !important;
+    color: var(--text-primary) !important;
+}
+
+#app .card-weight-calm-v26 .card-value .unit {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-left: 2px;
+}
+
+#app .card-weight-calm-v26 .btn-weight-mini {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--rd-primary-soft) !important;
+    color: var(--color-primary) !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#app .card-weight-calm-v26 #today-weight-change {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted) !important;
+    margin-top: 2px;
+}
+
+.weight-spark-v26 {
+    width: 44%;
+    height: 52px;
+    flex: none;
+}
+
+.weight-spark-v26 .ws-line {
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.weight-spark-v26 .ws-area {
+    fill: rgba(var(--color-primary-rgb), 0.10);
+    stroke: none;
+}
+
+#app .card-weight-calm-v26 .weight-goal-bar-v26 {
+    background: var(--rd-track);
+    margin: 14px 0 6px;
+}
+
+#app .card-weight-calm-v26 .weight-goal-bar-v26 i {
+    background: var(--color-primary);
+}
+
+#app .card-weight-calm-v26 .weight-goal-row-v26 {
+    color: var(--text-muted) !important;
+    opacity: 1;
+}
+
+.wc-bmi-v26 {
+    border-top: 1px solid var(--rd-card-border);
+    margin-top: 14px;
+    padding-top: 12px;
+}
+
+.wc-bmi-head-v26 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.wc-bmi-label-v26 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.wc-bmi-label-v26 b {
+    color: var(--text-primary);
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-left: 4px;
+    font-variant-numeric: tabular-nums;
+}
+
+#app .card-weight-calm-v26 .bmi-stage-badge {
+    font-size: 0.68rem !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+}
+
+#app .card-weight-calm-v26 .bmi-hint-v26 {
+    margin-top: 8px;
+}
+
+/* Metas do dia: os três anéis num card só */
+#app .card-row-nutrition {
+    background: var(--bg-surface);
+    border: 1px solid var(--rd-card-border);
+    box-shadow: var(--rd-card-shadow);
+    border-radius: 24px;
+    padding: 6px 4px;
+    margin-bottom: 12px;
+    gap: 0 !important;
+}
+
+#app .card-row-nutrition .card-compact {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+}
+
+#app .card-row-nutrition .card-compact + .card-compact {
+    border-left: 1px solid var(--rd-card-border) !important;
+}
+
+/* Análise clínica mais discreta */
+#app .card-clinical-analysis {
+    padding: 14px 16px !important;
+}
+
+#app .card-clinical-analysis .clinical-icon-tile-v26 {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+}
+
+#app .card-clinical-analysis .card-header-left {
+    grid-template-columns: 30px auto !important;
+}
+
+#app #efficacy-badge {
+    background: var(--rd-soft) !important;
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+}
+
+#app #clinical-analysis-text {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+/* Dica do dia mais discreta */
+#app .card-insight {
+    padding: 14px 16px !important;
+}
+
+/* Contraste de texto (Pastel e Indigo): só cores de texto/ícone, fundos intactos */
+[data-theme="pastel"] {
+    --text-muted: #6B7280;
+    --warning: #B45F3A;
+    --danger: #A65A5A;
+}
+[data-theme="indigo"] {
+    --text-muted: #5B6490;
+    --success: #059669;
+    --warning: #B45309;
 }
