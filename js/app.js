@@ -601,7 +601,11 @@ window.App = {
                 zoneEl = document.createElement('span');
                 zoneEl.id = 'clinical-zone';
                 zoneEl.className = 'clinical-zone-v26';
-                label.insertAdjacentElement('afterend', zoneEl);
+                const box = document.createElement('span');
+                box.className = 'clinical-titles-v26';
+                label.insertAdjacentElement('beforebegin', box);
+                box.appendChild(label);
+                box.appendChild(zoneEl);
             }
             if (zoneEl) { zoneEl.textContent = analysis.zone.label; zoneEl.className = `clinical-zone-v26 tone-${analysis.zone.color}`; }
             const isGood = analysis.zone.color === 'success' || analysis.zone.color === 'info';

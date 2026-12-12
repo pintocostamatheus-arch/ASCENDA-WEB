@@ -269,6 +269,7 @@ const NutritionController = {
 
         if (!list) return;
 
+        if (!meals || !meals.length) { list.innerHTML = '<div class="empty-state">Nenhuma refeição registrada hoje</div>'; return; }
         list.innerHTML = (meals || []).map(m => `
 
     <div class="meal-item">

@@ -412,8 +412,16 @@ const InjectionsController = {
 
 
         const formattedNextDate = DateService.format(nextDate, 'long');
-
-        elDate.textContent = formattedNextDate.charAt(0).toUpperCase() + formattedNextDate.slice(1);
+        const elTitle = document.getElementById('injection-title-v10');
+        if (diffDays < 0) {
+            if (elTitle) elTitle.textContent = 'ATRASADA HÁ';
+            if (elBadge) elBadge.style.display = 'none';
+            elDate.textContent = 'Prevista para ' + formattedNextDate;
+        } else {
+            if (elTitle) elTitle.textContent = 'PRÓXIMA INJEÇÃO';
+            if (elBadge) elBadge.style.display = '';
+            elDate.textContent = formattedNextDate.charAt(0).toUpperCase() + formattedNextDate.slice(1);
+        }
 
 
 

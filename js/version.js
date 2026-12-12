@@ -4,4 +4,4 @@
    altere assets (JS, CSS, imagens).
    Formato sugerido: 'MAJOR.MINOR.PATCH'
    ============================================ */
-self.CACHE_VERSION = '1.2.18';
+self.CACHE_VERSION = '1.2.19';

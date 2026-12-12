@@ -491,7 +491,7 @@
                 <div class="card card-hero card-injection-v10" onclick="Router.navigate('injecoes')"
                     style="cursor: pointer;">
                     <div class="card-header-v10">
-                        <span class="card-title-v10">PRÓXIMA INJEÇÃO</span>
+                        <span class="card-title-v10" id="injection-title-v10">PRÓXIMA INJEÇÃO</span>
                         <span class="status-badge-v10" id="injection-status-badge">NO PRAZO</span>
                     </div>
                     <div class="skeleton-ph" style="padding:12px 0;">
@@ -753,11 +753,11 @@
                     <div class="rotation-grid-v12" id="rotation-grid-v12">
                         <!-- Tiles will be dynamically populated by JS -->
                         <div class="rotation-tile suggested" data-site="abdomen-e">
-                            <span class="tile-label">Abdomen E</span>
+                            <span class="tile-label">Abdômen E</span>
                             <span class="tile-statusText">Sugerido</span>
                         </div>
                         <div class="rotation-tile" data-site="abdomen-d">
-                            <span class="tile-label">Abdomen D</span>
+                            <span class="tile-label">Abdômen D</span>
                             <span class="tile-statusText">Pronto</span>
                         </div>
                         <div class="rotation-tile" data-site="coxa-e">
@@ -1209,7 +1209,7 @@
                             <div class="measure-grid" id="journey-measures-summary">
                                 <div class="measure-item"><span class="m-label">Cintura</span><span class="m-val"
                                         id="m-waist">--</span></div>
-                                <div class="measure-item"><span class="m-label">Abdomen</span><span class="m-val"
+                                <div class="measure-item"><span class="m-label">Abdômen</span><span class="m-val"
                                         id="m-abdomen">--</span></div>
                                 <div class="measure-item"><span class="m-label">Quadril</span><span class="m-val"
                                         id="m-hip">--</span></div>
@@ -2463,7 +2463,7 @@
                         <input type="number" id="measure-waist" class="input-field" step="0.1">
                     </div>
                     <div class="input-group">
-                        <label>Abdomen (cm)</label>
+                        <label>Abdômen (cm)</label>
                         <input type="number" id="measure-abdomen" class="input-field" step="0.1">
                     </div>
                 </div>
@@ -2505,7 +2505,7 @@
          ═══════════════════════════════════════════ -->
     <link rel="stylesheet" href="css/help-tab.css">
     <link rel="stylesheet" href="css/medical-dark.css?v=5">
-    <link rel="stylesheet" href="css/redesign-2026.css?v=3">
+    <link rel="stylesheet" href="css/redesign-2026.css?v=4">
     <div class="modal-overlay hidden" id="modal-onboarding">
         <!-- Background Blobs -->
         <div class="md-blob md-blob-emerald"></div>
@@ -3102,12 +3102,12 @@
     <script defer src="js/services/charts.js?v=2"></script>
     <script defer src="js/services/router.js?v=2"></script>
     <script defer src="js/vendor/croppie.min.js"></script>
-    <script defer src="js/app.js?v=1005"></script>
+    <script defer src="js/app.js?v=1006"></script>
     <script defer src="js/controllers/help-controller.js?v=2"></script>
     <script defer src="js/controllers/profile-controller.js?v=1"></script>
-    <script defer src="js/controllers/nutrition-controller.js?v=1"></script>
+    <script defer src="js/controllers/nutrition-controller.js?v=2"></script>
     <script defer src="js/controllers/weight-controller.js?v=1"></script>
-    <script defer src="js/controllers/injections-controller.js?v=1"></script>
+    <script defer src="js/controllers/injections-controller.js?v=2"></script>
     <script defer src="js/controllers/symptoms-controller.js?v=1"></script>
     <script defer src="js/controllers/journey-controller.js?v=1"></script>
     <script defer src="js/controllers/onboarding-controller.js?v=1"></script>

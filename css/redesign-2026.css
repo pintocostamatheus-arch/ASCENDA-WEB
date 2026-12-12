@@ -1229,3 +1229,44 @@
     --success: #059669;
     --warning: #B45309;
 }
+
+/* Análise clínica: posição fixa do título e da zona (Safari quebrava a ordem) */
+#app .card-clinical-analysis .card-header { align-items: center !important; gap: 10px; }
+#app .card-clinical-analysis .card-header-left { min-width: 0; flex: 1 1 auto; }
+#app .card-clinical-analysis .clinical-icon-tile-v26 { grid-column: 1; grid-row: 1 / span 2; }
+#app .card-clinical-analysis #clinical-label { grid-column: 2; grid-row: 1; white-space: nowrap; }
+#app .card-clinical-analysis .clinical-zone-v26 { grid-column: 2; grid-row: 2; }
+#app .card-clinical-analysis #efficacy-badge { flex: 0 0 auto; white-space: nowrap; }
+#app .clinical-titles-v26 { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+#app .clinical-titles-v26 .clinical-zone-v26 { line-height: 1.2; }
+
+/* ---------- Revisão geral das abas ---------- */
+/* espaço no fim de cada aba para a barra flutuante não cobrir o último item */
+@media (max-width: 1023px) {
+    #app .tab-section.active { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 100px) !important; }
+}
+/* Peso: "kg" na mesma linha do valor no histórico */
+#app .history-weight { white-space: nowrap; }
+/* Nutrição: Meus Alimentos com o mesmo recuo dos outros cards */
+#app .card-collapsible { padding: 16px !important; }
+#app .card-collapsible .collapsible-content { padding: 0 !important; }
+#app .card-collapsible .card-header { margin: 0 !important; }
+/* Sintomas: contador sempre na base do card, alinhado mesmo quando o nome quebra */
+#app .symptom-card-v12 { display: flex !important; flex-direction: column; }
+#app .symptom-card-v12 .stepper-v12 { margin-top: auto; }
+/* Sintomas: botão de adicionar outro sintoma compacto */
+#app #tab-sintomas .input-row > .btn { flex: 0 0 48px !important; width: 48px !important; max-width: 48px; padding: 0 !important; font-size: 1.3rem; }
+#app #tab-sintomas .input-row > .input-field { flex: 1 1 auto !important; max-width: none; }
+/* Perfil: sair da conta discreto, na mesma largura dos itens */
+#app #btn-logout.btn-logout {
+    display: flex !important;
+    justify-content: center;
+    width: calc(100% - 72px) !important;
+    margin: 8px auto 0 !important;
+    background: transparent !important;
+    color: var(--danger) !important;
+    border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent) !important;
+    box-shadow: none !important;
+    border-radius: 18px !important;
+    font-weight: 600 !important;
+}
