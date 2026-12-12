@@ -146,19 +146,19 @@ const JourneyController = {
 
             { title: 'Hidratação Total', shortTitle: 'Água 7d', desc: '7 dias seguidos batendo meta de água', icon: '🌊', active: waterStreak >= 7, p: [waterStreak, 7] },
 
-            { title: '5% Conquistados', shortTitle: '-5%', desc: '5% do peso inicial perdido', icon: '🎯', active: weightPercent >= 5, p: [weightPercent, 5] },
+            { title: 'Perder 5% do peso', shortTitle: '-5%', desc: '5% do peso inicial perdido', icon: '🎯', active: weightPercent >= 5, p: [weightPercent, 5] },
 
             { title: '10ª Dose', shortTitle: '10 Doses', desc: 'Décima aplicação registrada', icon: '💊', active: stats.injections >= 10, p: [stats.injections, 10] },
 
             { title: 'Rastreador Dedicado', shortTitle: 'Dedicado', desc: '60 dias usando o Ascenda', icon: '🏅', active: stats.days >= 60, p: [stats.days, 60] },
 
-            { title: '10% Conquistados', shortTitle: '-10%', desc: '10% do peso inicial perdido', icon: '⭐', active: weightPercent >= 10, p: [weightPercent, 10] },
+            { title: 'Perder 10% do peso', shortTitle: '-10%', desc: '10% do peso inicial perdido', icon: '⭐', active: weightPercent >= 10, p: [weightPercent, 10] },
 
             { title: 'Três Meses', shortTitle: '3 Meses', desc: '90 dias de transformação contínua', icon: '🏆', active: stats.days >= 90, p: [stats.days, 90] },
 
             { title: 'Álbum da Jornada', shortTitle: '3 Fotos', desc: 'Três registros fotográficos da jornada', icon: '🖼️', active: photos >= 3, p: [photos, 3] },
 
-            { title: '15% Conquistados', shortTitle: '-15%', desc: '15% do peso inicial perdido', icon: '🚀', active: weightPercent >= 15, p: [weightPercent, 15] },
+            { title: 'Perder 15% do peso', shortTitle: '-15%', desc: '15% do peso inicial perdido', icon: '🚀', active: weightPercent >= 15, p: [weightPercent, 15] },
 
             { title: 'Guerreiro GLP-1', shortTitle: '6 Meses', desc: '180 dias de dedicação ao tratamento', icon: '👑', active: stats.days >= 180, p: [stats.days, 180] },
 
@@ -215,7 +215,7 @@ const JourneyController = {
                     <div class="ms-next-cap-v26">Próximo marco</div>
                     <div class="ms-next-title-v26">${esc(next.title)}</div>
                     <div class="ms-bar-v26"><i style="width:${(next.ratio * 100).toFixed(0)}%"></i></div>
-                    <div class="ms-next-meta-v26"><span>${esc(next.desc)}</span><span>${fmt(Math.min(next.cur, next.goal))} de ${fmt(next.goal)}</span></div>
+                    <div class="ms-next-meta-v26"><span>Seu progresso</span><span>${fmt(Math.min(next.cur, next.goal))} de ${fmt(next.goal)}</span></div>
                 </div>
             </div>` : `
             <div class="ms-next-v26 ms-all-done-v26">

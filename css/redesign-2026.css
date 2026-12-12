@@ -1270,3 +1270,13 @@
     border-radius: 18px !important;
     font-weight: 600 !important;
 }
+
+/* Nutrição: resumo do dia (proteína, fibras e água num card só) */
+#app .nutri-summary-v26 { padding: 16px !important; }
+#app .nutri-summary-v26 > .card-header { margin-bottom: 4px !important; }
+#app .nutri-row-v26 { padding: 14px 0; }
+#app .nutri-row-v26 + .nutri-row-v26 { border-top: 1px solid var(--rd-card-border); }
+#app .nutri-row-v26:last-child { padding-bottom: 0; }
+#app .nutri-row-v26 .card-header { margin-bottom: 6px !important; }
+#app .nutri-row-v26 .card-label { font-size: 0.8rem; color: var(--text-primary) !important; letter-spacing: 0.02em; }
+#app .nutri-row-v26 .progress-info { font-variant-numeric: tabular-nums; }

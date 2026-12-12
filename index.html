@@ -741,7 +741,7 @@
                             <span class="med-footer-value" id="med-time-elapsed">--</span>
                         </div>
                         <div class="med-footer-item">
-                            <span class="med-footer-label">Meia vida</span>
+                            <span class="med-footer-label">Nível mais baixo em</span>
                             <span class="med-footer-value" id="med-trough-date">--</span>
                         </div>
                     </div>
@@ -957,54 +957,14 @@
             <section class="tab-section" id="tab-nutricao">
                 <h2 class="tab-title">Nutrição</h2>
 
-                <!-- 1. Meal Input (Moved to Top) -->
-                <div class="card">
-                    <div class="card-header"><span class="card-label">Adicionar Refeição</span></div>
-                    <div class="input-group" style="position:relative;">
-                        <label for="meal-food">Alimento</label>
-                        <input type="text" id="meal-food" class="input-field" placeholder="Buscar alimento..."
-                            autocomplete="off">
-                        <div class="autocomplete-list" id="food-autocomplete"></div>
-                        <div style="text-align: right; margin-top: 6px;">
-                            <button class="btn-text-sm" onclick="App.showAddFoodModal()">
-                                + Criar Alimento
-                            </button>
-                        </div>
-                    </div>
-                    <div class="input-row">
-                        <div class="input-group">
-                            <label for="meal-quantity">Quantidade</label>
-                            <input type="number" id="meal-quantity" class="input-field" placeholder="150" value="100">
-                        </div>
-                        <div class="input-group">
-                            <label for="meal-unit">Unidade</label>
-                            <select id="meal-unit" class="input-field">
-                                <option value="g">gramas</option>
-                                <option value="ml">ml</option>
-                                <option value="unidade">unidade</option>
-                                <option value="scoop">scoop</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="input-group">
-                        <label for="meal-type">Refeição</label>
-                        <select id="meal-type" class="input-field">
-                            <option value="cafe">Café da Manhã</option>
-                            <option value="almoco">Almoço</option>
-                            <option value="jantar">Jantar</option>
-                            <option value="lanche">Lanche</option>
-                        </select>
-                    </div>
-                    <div class="protein-preview" id="protein-preview" hidden>≈ <span id="protein-estimate">0</span>g de
-                        proteína</div>
-                    <button class="btn btn-primary btn-block" id="btn-add-meal">Adicionar</button>
-                </div>
-
+                <!-- Resumo do dia: proteína, fibras e água num card só -->
+                <div class="card nutri-summary-v26">
+                    <div class="card-header"><span class="card-label">Resumo de hoje</span></div>
                 <!-- 2. Protein Daily -->
-                <div class="card">
+                <div class="nutri-row-v26">
                     <div class="card-header"
                         style="display: flex; justify-content: space-between; align-items: center;">
-                        <span class="card-label">Proteína Hoje</span>
+                        <span class="card-label">Proteína</span>
                         <button class="btn-edit-goal" onclick="App.openGoalsModal()" title="Personalizar Meta">
                             <svg width="12" height="12">
                                 <use href="#icon-edit"></use>
@@ -1039,10 +999,10 @@
                 </div>
 
                 <!-- 3. Fiber Daily (NEW) -->
-                <div class="card">
+                <div class="nutri-row-v26">
                     <div class="card-header"
                         style="display: flex; justify-content: space-between; align-items: center;">
-                        <span class="card-label">Fibras Hoje</span>
+                        <span class="card-label">Fibras</span>
                         <button class="btn-edit-goal" onclick="App.openGoalsModal()" title="Personalizar Meta">
                             <svg width="12" height="12">
                                 <use href="#icon-edit"></use>
@@ -1078,10 +1038,10 @@
                 </div>
 
                 <!-- 4. Water -->
-                <div class="card">
+                <div class="nutri-row-v26">
                     <div class="card-header"
                         style="display: flex; justify-content: space-between; align-items: center;">
-                        <span class="card-label">Água Hoje</span>
+                        <span class="card-label">Água</span>
                         <button class="btn-edit-goal" onclick="App.openGoalsModal()" title="Personalizar Meta">
                             <svg width="12" height="12">
                                 <use href="#icon-edit"></use>
@@ -1105,6 +1065,46 @@
                     </div>
                 </div>
 
+                </div>
+
+                <!-- 1. Meal Input (Moved to Top) -->
+                <div class="card">
+                    <div class="card-header"><span class="card-label">Adicionar refeição</span></div>
+                    <div class="input-group" style="position:relative;">
+                        <label for="meal-food">Alimento</label>
+                        <input type="text" id="meal-food" class="input-field" placeholder="Buscar alimento..."
+                            autocomplete="off">
+                        <div class="autocomplete-list" id="food-autocomplete"></div>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="meal-quantity">Quantidade</label>
+                            <input type="number" id="meal-quantity" class="input-field" placeholder="150" value="100">
+                        </div>
+                        <div class="input-group">
+                            <label for="meal-unit">Unidade</label>
+                            <select id="meal-unit" class="input-field">
+                                <option value="g">gramas</option>
+                                <option value="ml">ml</option>
+                                <option value="unidade">unidade</option>
+                                <option value="scoop">scoop</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="meal-type">Refeição</label>
+                        <select id="meal-type" class="input-field">
+                            <option value="cafe">Café da Manhã</option>
+                            <option value="almoco">Almoço</option>
+                            <option value="jantar">Jantar</option>
+                            <option value="lanche">Lanche</option>
+                        </select>
+                    </div>
+                    <div class="protein-preview" id="protein-preview" hidden>≈ <span id="protein-estimate">0</span>g de
+                        proteína</div>
+                    <button class="btn btn-primary btn-block" id="btn-add-meal">Adicionar refeição</button>
+                </div>
+
                 <!-- 5. Meals Today -->
                 <div class="card">
                     <div class="card-header"><span class="card-label">Refeições de Hoje</span></div>
@@ -1126,7 +1126,7 @@
                         <div id="custom-foods-list" class="history-list" style="margin-top: 12px;">
                             <div class="empty-state">Nenhum alimento cadastrado</div>
                         </div>
-                        <button class="card-action-btn" onclick="App.showAddFoodModal()">+ Novo Alimento</button>
+                        <button class="card-action-btn" onclick="App.showAddFoodModal()">+ Novo alimento</button>
                     </div>
                 </div>
             </section>
@@ -1396,7 +1396,7 @@
                             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                             <polyline points="22 4 12 14.01 9 11.01"></polyline>
                         </svg>
-                        Membro Ascenda Pro
+                        Membro Ascenda
                     </div>
                 </div>
 
@@ -2505,7 +2505,7 @@
          ═══════════════════════════════════════════ -->
     <link rel="stylesheet" href="css/help-tab.css">
     <link rel="stylesheet" href="css/medical-dark.css?v=5">
-    <link rel="stylesheet" href="css/redesign-2026.css?v=4">
+    <link rel="stylesheet" href="css/redesign-2026.css?v=5">
     <div class="modal-overlay hidden" id="modal-onboarding">
         <!-- Background Blobs -->
         <div class="md-blob md-blob-emerald"></div>
@@ -3107,9 +3107,9 @@
     <script defer src="js/controllers/profile-controller.js?v=1"></script>
     <script defer src="js/controllers/nutrition-controller.js?v=2"></script>
     <script defer src="js/controllers/weight-controller.js?v=1"></script>
-    <script defer src="js/controllers/injections-controller.js?v=2"></script>
+    <script defer src="js/controllers/injections-controller.js?v=3"></script>
     <script defer src="js/controllers/symptoms-controller.js?v=1"></script>
-    <script defer src="js/controllers/journey-controller.js?v=1"></script>
+    <script defer src="js/controllers/journey-controller.js?v=2"></script>
     <script defer src="js/controllers/onboarding-controller.js?v=1"></script>
     <script defer src="js/controllers/report-controller.js?v=1"></script>
     <script defer src="js/services/notifications.js?v=9"></script>

@@ -623,7 +623,7 @@ const InjectionsController = {
 
         if (elPhase) {
 
-            elPhase.textContent = data.phase.toUpperCase();
+            elPhase.textContent = data.phase === 'absorção' ? 'SUBINDO' : 'DIMINUINDO';
 
             elPhase.className = `phase - badge ${data.phase === 'absorção' ? 'phase-rising' : 'phase-falling'} `;
 
@@ -633,11 +633,11 @@ const InjectionsController = {
 
         if (elStatus) {
 
-            if (data.level > 80) elStatus.textContent = 'Pico de Eficácia';
+            if (data.level > 80) elStatus.textContent = 'Nível alto';
 
-            else if (data.level > 40) elStatus.textContent = 'Nível Estável';
+            else if (data.level > 40) elStatus.textContent = 'Nível médio';
 
-            else elStatus.textContent = 'Nível Baixo';
+            else elStatus.textContent = 'Nível baixo';
 
         }
 
