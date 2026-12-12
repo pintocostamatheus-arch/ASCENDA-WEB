@@ -1,0 +1,718 @@
+/* ============================================
+   REDESIGN 2026
+   Carregado por último. Evolui o visual atual:
+   mesmas cores da marca, cards mais limpos,
+   barra de abas flutuante em vidro (iOS 26).
+   Para reverter: tag git backup-antes-redesign.
+   ============================================ */
+
+/* ---------- Tokens ---------- */
+:root {
+    --rd-card-border: #EEF2F6;
+    --rd-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
+    --rd-soft: #F1F5F9;
+    --rd-track: #EEF2F6;
+    --rd-glass: rgba(255, 255, 255, 0.72);
+    --rd-glass-border: rgba(255, 255, 255, 0.95);
+    --rd-glass-shadow: inset 0 1px 0 #fff, 0 8px 28px rgba(15, 23, 42, 0.12), 0 0 0 0.5px rgba(15, 23, 42, 0.06);
+    --rd-label: #64748B;
+    --rd-btn-gradient: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    --card-injection-gradient: radial-gradient(120% 90% at 100% 0%, #A78BFA 0%, rgba(167, 139, 250, 0) 55%), linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+    --card-weight-gradient: radial-gradient(120% 90% at 100% 0%, #34D399 0%, rgba(52, 211, 153, 0) 55%), linear-gradient(135deg, #059669 0%, #10B981 100%);
+}
+
+/* Escuro revisado: grafite em vez de preto puro */
+[data-theme="dark"] {
+    --bg-page: #15171B;
+    --bg-surface: #1E2126;
+    --bg-sidebar: #181A1E;
+    --bg-input: #262A31;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-light: rgba(255, 255, 255, 0.05);
+    --bg-header-blur: rgba(30, 33, 38, 0.85);
+    --text-muted: #9AA6B6;
+    --rd-card-border: #2A2E36;
+    --rd-card-shadow: none;
+    --rd-soft: #262A31;
+    --rd-track: #2A2E36;
+    --rd-glass: rgba(38, 42, 50, 0.62);
+    --rd-glass-border: rgba(255, 255, 255, 0.09);
+    --rd-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 26px rgba(0, 0, 0, 0.35);
+    --rd-label: #9AA6B6;
+    --card-injection-gradient: radial-gradient(120% 90% at 100% 0%, #8B5CF6 0%, rgba(139, 92, 246, 0) 55%), linear-gradient(135deg, #5B5BEA 0%, #7C3AED 100%);
+    --card-injection-shadow: rgba(99, 102, 241, 0.22);
+    --card-weight-gradient: radial-gradient(120% 90% at 100% 0%, #10B981 0%, rgba(16, 185, 129, 0) 55%), linear-gradient(135deg, #047857 0%, #059669 100%);
+    --card-weight-shadow: rgba(4, 120, 87, 0.25);
+}
+
+/* ---------- Cabeçalho ---------- */
+.app-header .theme-toggle,
+.app-header #theme-toggle-btn {
+    background: var(--rd-glass) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--rd-glass-border) !important;
+    box-shadow: var(--rd-glass-shadow) !important;
+    color: var(--text-primary) !important;
+}
+
+/* ---------- Cards ---------- */
+#app .card {
+    border-radius: 24px !important;
+    border: 1px solid var(--rd-card-border) !important;
+    box-shadow: var(--rd-card-shadow) !important;
+}
+
+#app .card-label,
+#app .card-title-v10 {
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.09em !important;
+    text-transform: uppercase;
+}
+
+#app .card:not(.card-weight-v11):not(.card-injection-v10):not(.card-dose-hero) .card-label {
+    color: var(--rd-label) !important;
+}
+
+#app .tab-title {
+    font-size: 1.875rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+}
+
+/* ---------- Hoje: peso ---------- */
+#app .card-weight-v11 {
+    border: none !important;
+    border-radius: 24px !important;
+    padding: 18px 20px 16px !important;
+    box-shadow: 0 14px 34px var(--card-weight-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+#app .card-weight-v11 .card-value {
+    font-size: 2.75rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.04em !important;
+    line-height: 1 !important;
+}
+
+#app .card-weight-v11 .card-value .unit {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    margin-left: 2px;
+}
+
+#app .btn-weight-mini {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.weight-goal-bar-v26 {
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.25);
+    overflow: hidden;
+    margin: 14px 0 6px;
+}
+
+.weight-goal-bar-v26 i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 3px;
+    background: #fff;
+    transition: width 0.6s var(--ease-premium, ease);
+}
+
+#app .weight-goal-row-v26 {
+    display: flex !important;
+    justify-content: space-between;
+    font-size: 0.75rem !important;
+    font-weight: 600;
+    opacity: 0.92;
+}
+
+/* ---------- Hoje: injeção ---------- */
+#app .card-injection-v10 {
+    border-radius: 24px !important;
+    padding: 18px 20px 16px !important;
+    box-shadow: 0 14px 34px var(--card-injection-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+#app .injection-days-v10 {
+    letter-spacing: -0.04em;
+}
+
+.inj-actions-v26 {
+    display: flex;
+    gap: 8px;
+    margin: 14px 0 4px;
+}
+
+.inj-btn-v26 {
+    height: 42px;
+    border-radius: 14px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s ease;
+}
+
+.inj-btn-v26:active {
+    transform: scale(0.97);
+}
+
+.inj-btn-primary-v26 {
+    flex: 1.4;
+    background: #fff;
+    color: #6366F1;
+    box-shadow: 0 6px 16px rgba(30, 27, 75, 0.18);
+}
+
+.inj-btn-glass-v26 {
+    flex: 1;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.inj-btn-v26 svg {
+    stroke: currentColor;
+}
+
+/* ---------- Hoje: análise clínica (sem faixa lateral) ---------- */
+#app .card-clinical-analysis {
+    border-left: 1px solid var(--rd-card-border) !important;
+    padding: 16px 18px !important;
+}
+
+#app .card-clinical-analysis::before,
+#app .card-clinical-analysis::after {
+    display: none !important;
+}
+
+.clinical-icon-tile-v26 {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    background: var(--rd-soft);
+    color: var(--text-muted);
+}
+
+.clinical-icon-tile-v26 svg {
+    color: inherit !important;
+}
+
+.clinical-icon-tile-v26.tone-success { background: rgba(16, 185, 129, 0.12); color: #059669; }
+.clinical-icon-tile-v26.tone-info { background: rgba(59, 130, 246, 0.12); color: #2563EB; }
+.clinical-icon-tile-v26.tone-warning { background: rgba(217, 119, 6, 0.12); color: #D97706; }
+.clinical-icon-tile-v26.tone-danger { background: rgba(220, 38, 38, 0.10); color: #DC2626; }
+
+[data-theme="dark"] .clinical-icon-tile-v26.tone-success { color: #34D399; }
+[data-theme="dark"] .clinical-icon-tile-v26.tone-info { color: #60A5FA; }
+[data-theme="dark"] .clinical-icon-tile-v26.tone-warning { color: #FBBF24; }
+[data-theme="dark"] .clinical-icon-tile-v26.tone-danger { color: #F87171; }
+
+#app #clinical-analysis-text {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+/* ---------- Hoje: anéis ---------- */
+#app .card-row-nutrition .card-compact {
+    padding: 14px 6px 12px !important;
+}
+
+#app .card-row-nutrition .ring-bg {
+    stroke: var(--rd-track) !important;
+}
+
+#app .card-row-nutrition .ring-value {
+    font-size: 1.3rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em;
+}
+
+#app .card-row-nutrition .ring-unit {
+    font-size: 0.66rem !important;
+    font-weight: 600 !important;
+    color: var(--text-muted) !important;
+    white-space: nowrap;
+}
+
+#app .card-row-nutrition .card-label {
+    font-size: 0.68rem !important;
+}
+
+#app .btn-edit-goal {
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 50% !important;
+    background: rgba(16, 185, 129, 0.12) !important;
+    color: #10B981 !important;
+    border: none !important;
+}
+
+/* ---------- Hoje: IMC ---------- */
+#app .card-bmi-premium {
+    padding: 16px 18px !important;
+}
+
+#app .bmi-value-text {
+    font-weight: 800 !important;
+    letter-spacing: -0.03em;
+}
+
+#app .bmi-footer-row {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.bmi-hint-v26 {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+/* ---------- Hoje: dica do dia (sem faixa lateral) ---------- */
+#app .card-insight {
+    border-left: 1px solid var(--rd-card-border) !important;
+    display: grid !important;
+    grid-template-columns: 38px 1fr;
+    column-gap: 12px;
+    padding: 16px 18px !important;
+}
+
+#app .card-insight::before,
+#app .card-insight::after {
+    display: none !important;
+}
+
+#app .card-insight .insight-header {
+    display: contents !important;
+}
+
+#app .card-insight .insight-icon {
+    grid-row: 1 / span 2;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: rgba(16, 185, 129, 0.10);
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem !important;
+    margin: 0 !important;
+}
+
+#app .card-insight .insight-title {
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #059669 !important;
+    align-self: end;
+}
+
+[data-theme="dark"] #app .card-insight .insight-title { color: #34D399 !important; }
+
+#app .card-insight .insight-text {
+    grid-column: 2;
+    margin: 4px 0 0 !important;
+    font-size: 0.92rem !important;
+    line-height: 1.45 !important;
+}
+
+#app .card-insight.insight-warning .insight-icon,
+#app .card-insight.insight-alert .insight-icon { background: rgba(217, 119, 6, 0.12); }
+#app .card-insight.insight-warning .insight-title,
+#app .card-insight.insight-alert .insight-title { color: #D97706 !important; }
+#app .card-insight.insight-danger .insight-icon,
+#app .card-insight.insight-error .insight-icon { background: rgba(220, 38, 38, 0.10); }
+#app .card-insight.insight-danger .insight-title,
+#app .card-insight.insight-error .insight-title { color: #DC2626 !important; }
+#app .card-insight.insight-info .insight-icon { background: rgba(59, 130, 246, 0.10); }
+#app .card-insight.insight-info .insight-title { color: #2563EB !important; }
+
+/* ---------- Barra de abas flutuante (vidro) ---------- */
+@media (max-width: 1023px) {
+    #app .bottom-nav {
+        left: 14px !important;
+        right: 14px !important;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
+        padding-bottom: 0 !important;
+        border-radius: 34px !important;
+        border: 1px solid var(--rd-glass-border) !important;
+        background: var(--rd-glass) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+        backdrop-filter: blur(24px) saturate(180%) !important;
+        box-shadow: var(--rd-glass-shadow) !important;
+        overflow: visible !important;
+    }
+
+    #app .bottom-nav-inner {
+        height: 66px !important;
+        padding: 0 8px !important;
+    }
+
+    #app .nav-item:not(.nav-fab) {
+        border-radius: 22px;
+        padding: 6px 0 !important;
+        margin: 0 2px;
+        font-size: 0.66rem !important;
+    }
+
+    #app .nav-item:not(.nav-fab)::before {
+        display: none !important;
+    }
+
+    #app .nav-item.active:not(.nav-fab) {
+        background: rgba(16, 185, 129, 0.12) !important;
+        color: #10B981 !important;
+    }
+
+    [data-theme="dark"] #app .nav-item.active:not(.nav-fab) {
+        background: rgba(52, 211, 153, 0.14) !important;
+        color: #34D399 !important;
+    }
+
+    #app .nav-item svg {
+        width: 23px !important;
+        height: 23px !important;
+    }
+
+    #app .nav-fab {
+        width: 58px !important;
+        height: 58px !important;
+        border-radius: 50% !important;
+        margin: -22px 6px 0 !important;
+        background: radial-gradient(circle at 50% 30%, #2DD4A0, #059669) !important;
+        box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.12) !important;
+    }
+
+    #app .nav-fab svg {
+        width: 26px !important;
+        height: 26px !important;
+    }
+}
+
+/* ---------- Botões ---------- */
+#app .btn-primary {
+    background: var(--rd-btn-gradient) !important;
+    border: none !important;
+    border-radius: 16px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+#app .btn-secondary {
+    border-radius: 14px !important;
+}
+
+/* ---------- Filtros e segmentados (trilho cinza, item branco) ---------- */
+#app .chart-filters,
+#app .date-presets {
+    display: flex !important;
+    gap: 2px !important;
+    background: var(--rd-soft);
+    border-radius: 13px;
+    padding: 3px;
+}
+
+#app .filter-btn,
+#app .preset-btn {
+    flex: 1;
+    border: none !important;
+    background: transparent !important;
+    color: var(--text-muted) !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    font-weight: 600 !important;
+}
+
+#app .filter-btn.active,
+#app .preset-btn.active {
+    background: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12) !important;
+}
+
+[data-theme="dark"] #app .filter-btn.active,
+[data-theme="dark"] #app .preset-btn.active {
+    background: #3A3F48 !important;
+}
+
+/* ---------- Campos ---------- */
+#app .input-field {
+    border-radius: 14px !important;
+    background: var(--rd-soft) !important;
+    border: 1px solid transparent !important;
+}
+
+#app .input-field:focus {
+    border-color: #10B981 !important;
+    background: var(--bg-surface) !important;
+}
+
+/* ---------- Injeções ---------- */
+#app .card-dose-hero {
+    background: var(--card-injection-gradient) !important;
+    border: none !important;
+    border-radius: 24px !important;
+    color: #fff;
+    box-shadow: 0 14px 34px var(--card-injection-shadow, rgba(99, 102, 241, 0.25)), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+#app .card-dose-hero .dose-hero-actions .btn-primary {
+    background: #fff !important;
+    color: #6366F1 !important;
+    box-shadow: 0 6px 16px rgba(30, 27, 75, 0.18) !important;
+}
+
+#app .card-dose-hero .dose-hero-actions .btn-secondary {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    color: #fff !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+#app .rotation-tile {
+    border-radius: 16px !important;
+    background: var(--bg-page) !important;
+    border: 1px solid var(--rd-card-border) !important;
+    box-shadow: none !important;
+}
+
+#app .rotation-tile.suggested {
+    background: rgba(16, 185, 129, 0.08) !important;
+    border: 1.5px solid #10B981 !important;
+}
+
+#app .injection-item {
+    border-radius: 16px;
+}
+
+/* ---------- Peso ---------- */
+#app .insight-card {
+    border-radius: 20px !important;
+    border: 1px solid var(--rd-card-border) !important;
+    box-shadow: var(--rd-card-shadow) !important;
+    background: var(--bg-surface) !important;
+}
+
+#app .insight-value {
+    font-weight: 800 !important;
+    letter-spacing: -0.02em;
+}
+
+#app .insight-label {
+    color: var(--rd-label) !important;
+    letter-spacing: 0.08em !important;
+}
+
+/* ---------- Nutrição ---------- */
+#app .progress-bar {
+    height: 10px !important;
+    border-radius: 5px !important;
+    background: var(--rd-track) !important;
+}
+
+#app .progress-fill {
+    border-radius: 5px !important;
+}
+
+#app .quick-add-btn,
+#app .btn-water {
+    border-radius: 16px !important;
+    background: var(--rd-soft) !important;
+    border: none !important;
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+}
+
+/* ---------- Jornada ---------- */
+#app .journey-stat-card {
+    border-radius: 20px !important;
+    border: 1px solid var(--rd-card-border) !important;
+    box-shadow: var(--rd-card-shadow) !important;
+    background: var(--bg-surface) !important;
+}
+
+#app .journey-stat-card .orb-val {
+    font-weight: 800 !important;
+    letter-spacing: -0.02em;
+}
+
+#app .comp-card {
+    border-radius: 18px !important;
+    background: linear-gradient(170deg, #E2E8F0, #CBD5E1) !important;
+}
+
+[data-theme="dark"] #app .comp-card {
+    background: linear-gradient(170deg, #2A2E36, #1E2126) !important;
+}
+
+#app .measure-item {
+    border-radius: 14px !important;
+    background: var(--bg-page) !important;
+}
+
+/* ---------- Relatórios: checkbox vira chave ---------- */
+#app .mobile-toggle-list .checkbox-label {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#app .mobile-toggle-list input[type="checkbox"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 46px !important;
+    height: 28px !important;
+    border-radius: 14px;
+    background: #E2E8F0;
+    position: relative;
+    cursor: pointer;
+    flex: none;
+    transition: background 0.2s ease;
+    border: none !important;
+    margin: 0;
+}
+
+[data-theme="dark"] #app .mobile-toggle-list input[type="checkbox"] {
+    background: #3A3F48;
+}
+
+#app .mobile-toggle-list input[type="checkbox"]::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+}
+
+#app .mobile-toggle-list input[type="checkbox"]:checked {
+    background: #10B981;
+}
+
+#app .mobile-toggle-list input[type="checkbox"]:checked::after {
+    transform: translateX(18px);
+}
+
+/* ---------- Perfil ---------- */
+#app .glass-item {
+    border-radius: 20px !important;
+    border: 1px solid var(--rd-card-border) !important;
+    box-shadow: var(--rd-card-shadow) !important;
+    background: var(--bg-surface) !important;
+}
+
+#app .settings-list .glass-item:nth-child(1) .icon-box { background: rgba(59, 130, 246, 0.10) !important; color: #3B82F6 !important; }
+#app .settings-list .glass-item:nth-child(2) .icon-box { background: rgba(249, 115, 22, 0.10) !important; color: #F97316 !important; }
+#app .settings-list .glass-item:nth-child(3) .icon-box { background: rgba(217, 119, 6, 0.10) !important; color: #D97706 !important; }
+#app .settings-list .glass-item:nth-child(4) .icon-box { background: rgba(100, 116, 139, 0.12) !important; color: #64748B !important; }
+#app .settings-list .glass-item:nth-child(5) .icon-box { background: rgba(139, 92, 246, 0.10) !important; color: #8B5CF6 !important; }
+
+#app .profile-blobs {
+    opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .weight-goal-bar-v26 i,
+    .inj-btn-v26 {
+        transition: none;
+    }
+}
+
+/* Análise clínica: rótulo e zona em linhas separadas */
+#app .card-clinical-analysis .card-header-left {
+    flex-wrap: wrap;
+    row-gap: 0;
+}
+
+#app .card-clinical-analysis .card-header-left {
+    display: grid !important;
+    grid-template-columns: 34px auto;
+    column-gap: 10px;
+    align-items: center;
+}
+
+#app .card-clinical-analysis .clinical-icon-tile-v26 {
+    grid-row: 1 / span 2;
+}
+
+#app .card-clinical-analysis #clinical-label {
+    align-self: end;
+    line-height: 1.2;
+}
+
+.clinical-zone-v26 {
+    font-size: 0.82rem;
+    font-weight: 600;
+    align-self: start;
+    color: var(--text-muted);
+}
+
+.clinical-zone-v26.tone-success { color: #059669; }
+.clinical-zone-v26.tone-info { color: #2563EB; }
+.clinical-zone-v26.tone-warning { color: #D97706; }
+.clinical-zone-v26.tone-danger { color: #DC2626; }
+[data-theme="dark"] .clinical-zone-v26.tone-success { color: #34D399; }
+[data-theme="dark"] .clinical-zone-v26.tone-info { color: #60A5FA; }
+[data-theme="dark"] .clinical-zone-v26.tone-warning { color: #FBBF24; }
+[data-theme="dark"] .clinical-zone-v26.tone-danger { color: #F87171; }
+
+#app #efficacy-badge {
+    white-space: nowrap;
+    border-radius: 999px !important;
+    padding: 5px 10px !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+}
+
+/* Campos lado a lado não estouram a largura */
+#app .input-row > .input-group,
+#app .input-row > * {
+    min-width: 0;
+}
+
+#app .input-row .input-field {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+}
+
+/* Injeções: botões do card roxo em uma linha */
+#app .card-dose-hero .dose-hero-actions .btn {
+    font-size: 0.9rem !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    white-space: nowrap;
+}
+
+/* Jornada: moldura das fotos clara */
+#app .comp-card img {
+    background: transparent;
+}

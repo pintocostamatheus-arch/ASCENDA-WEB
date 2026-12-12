@@ -129,6 +129,8 @@ const InjectionsController = {
 
             const normalizedSuggested = (suggestedSite || '').toLowerCase().replace('_', '-');
 
+            tile.classList.toggle('suggested', siteKey === normalizedSuggested);
+
             if (siteKey === normalizedSuggested) {
 
                 statusEl.textContent = 'Sugerido';

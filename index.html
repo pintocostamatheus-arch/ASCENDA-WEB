@@ -510,8 +510,8 @@
                     </div>
                     <div class="card-sub" id="today-weight-change"
                         style="color: #FFFFFF !important; opacity: 1 !important; font-weight: 600;">--</div>
-                    <hr class="card-divider">
-                    <div class="card-meta">Meta <span id="today-weight-goal">-- kg</span></div>
+                    <div class="weight-goal-bar-v26"><i id="today-weight-progress"></i></div>
+                    <div class="card-meta weight-goal-row-v26"><span id="today-weight-start"></span><span id="today-weight-pct"></span><span>Meta <span id="today-weight-goal">-- kg</span></span></div>
                 </div>
 
                 <!-- Injection Card (Hero) - PURPLE - COMPACT -->
@@ -529,6 +529,16 @@
                         <span class="injection-days-v10" id="next-injection-days-v10">--</span>
                     </div>
                     <div class="injection-date-v10" id="next-injection-date-v10">--</div>
+                    <div class="inj-actions-v26">
+                        <button type="button" class="inj-btn-v26 inj-btn-primary-v26" id="btn-hoje-register"
+                            onclick="event.stopPropagation(); App.openRegisterFromHoje && App.openRegisterFromHoje();">
+                            <svg width="17" height="17"><use href="#icon-syringe"></use></svg>Registrar dose
+                        </button>
+                        <button type="button" class="inj-btn-v26 inj-btn-glass-v26" id="btn-hoje-schedule"
+                            onclick="event.stopPropagation(); App.openScheduleFromHoje && App.openScheduleFromHoje();">
+                            <svg width="17" height="17"><use href="#icon-calendar"></use></svg>Ajustar
+                        </button>
+                    </div>
                     <div class="injection-drug-v10">
                         <svg width="14" height="14">
                             <use href="#icon-syringe"></use>
@@ -544,9 +554,11 @@
                         style="display: flex !important; justify-content: space-between !important; align-items: center !important;">
                         <div class="card-header-left"
                             style="display: flex !important; align-items: center !important; gap: 8px !important;">
-                            <svg width="20" height="20" style="color: var(--text-muted);" id="clinical-icon">
-                                <use href="#icon-check"></use>
-                            </svg>
+                            <span class="clinical-icon-tile-v26" id="clinical-icon-tile">
+                                <svg width="18" height="18" style="color: var(--text-muted);" id="clinical-icon">
+                                    <use href="#icon-check"></use>
+                                </svg>
+                            </span>
                             <span class="card-label" id="clinical-label"
                                 style="color: var(--text-primary); text-align: left !important; margin: 0 !important;">Análise
                                 Clínica</span>
@@ -572,7 +584,7 @@
                             </svg>
                             <div class="ring-label">
                                 <span class="ring-value" id="protein-consumed">0</span>
-                                <span class="ring-unit">g</span>
+                                <span class="ring-unit">/ <span id="protein-goal">70</span> g</span>
                             </div>
                         </div>
                         <div style="display: flex; align-items: center; gap: 4px; justify-content: center;">
@@ -583,7 +595,6 @@
                                 </svg>
                             </button>
                         </div>
-                        <span class="card-sub">Meta: <span id="protein-goal">70</span>g</span>
                     </div>
                     <div class="card card-compact">
                         <div class="progress-ring-container">
@@ -595,7 +606,7 @@
                             </svg>
                             <div class="ring-label">
                                 <span class="ring-value" id="water-consumed">0</span>
-                                <span class="ring-unit">L</span>
+                                <span class="ring-unit">/ <span id="water-goal">2.5</span> L</span>
                             </div>
                         </div>
                         <div style="display: flex; align-items: center; gap: 4px; justify-content: center;">
@@ -606,7 +617,6 @@
                                 </svg>
                             </button>
                         </div>
-                        <span class="card-sub">Meta: <span id="water-goal">2.5</span>L</span>
                     </div>
                     <div class="card card-compact">
                         <div class="progress-ring-container">
@@ -618,7 +628,7 @@
                             </svg>
                             <div class="ring-label">
                                 <span class="ring-value" id="fiber-consumed">0</span>
-                                <span class="ring-unit">g</span>
+                                <span class="ring-unit">/ <span id="fiber-goal">30</span> g</span>
                             </div>
                         </div>
                         <div style="display: flex; align-items: center; gap: 4px; justify-content: center;">
@@ -629,7 +639,6 @@
                                 </svg>
                             </button>
                         </div>
-                        <span class="card-sub">Meta: <span id="fiber-goal">30</span>g</span>
                     </div>
                 </div>
 
@@ -658,6 +667,7 @@
                     </div>
 
                     <div class="bmi-footer-row">
+                        <div class="bmi-hint-v26" id="bmi-hint"></div>
                         <div class="bmi-stage-badge" id="bmi-stage-badge">--</div>
                     </div>
                 </div>
@@ -1172,14 +1182,14 @@
                                 <span class="comp-badge badge-label">ANTES</span>
                                 <span class="comp-badge badge-date" id="comp-date-start">--/--</span>
                                 <img src="" id="comp-img-start" alt="Antes"
-                                    onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><rect width=%22100%22 height=%22100%22 fill=%22%23222%22/><text x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 fill=%22%23444%22 font-family=%22sans-serif%22 font-size=%2212%22>Sem foto</text></svg>'">
+                                    onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><rect width=%22100%22 height=%22100%22 fill=%22none%22/><text x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 fill=%22%2394A3B8%22 font-family=%22sans-serif%22 font-size=%2212%22>Sem foto</text></svg>'">
                             </div>
                             <div class="comp-divider">⇄</div>
                             <div class="comp-card">
                                 <span class="comp-badge badge-label">DEPOIS</span>
                                 <span class="comp-badge badge-date" id="comp-date-current">HOJE</span>
                                 <img src="" id="comp-img-current" alt="Depois"
-                                    onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><rect width=%22100%22 height=%22100%22 fill=%22%23222%22/><text x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 fill=%22%23444%22 font-family=%22sans-serif%22 font-size=%2212%22>Sem foto</text></svg>'">
+                                    onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><rect width=%22100%22 height=%22100%22 fill=%22none%22/><text x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 fill=%22%2394A3B8%22 font-family=%22sans-serif%22 font-size=%2212%22>Sem foto</text></svg>'">
                             </div>
 
                             <!-- New Add Photo Bubble -->
@@ -2511,6 +2521,7 @@
          ═══════════════════════════════════════════ -->
     <link rel="stylesheet" href="css/help-tab.css">
     <link rel="stylesheet" href="css/medical-dark.css?v=5">
+    <link rel="stylesheet" href="css/redesign-2026.css?v=1">
     <div class="modal-overlay hidden" id="modal-onboarding">
         <!-- Background Blobs -->
         <div class="md-blob md-blob-emerald"></div>

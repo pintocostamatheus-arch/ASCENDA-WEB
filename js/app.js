@@ -309,6 +309,16 @@ window.App = {
         }
     },
 
+    openRegisterFromHoje() {
+        const btn = document.getElementById('btn-hero-register');
+        if (btn) btn.click();
+    },
+
+    openScheduleFromHoje() {
+        if (window.Router) Router.navigate('injecoes');
+        setTimeout(() => { if (this.scrollToSchedule) this.scrollToSchedule(); }, 250);
+    },
+
     refreshTab(tab) {
         const today = DateService.today();
         const todayEl = document.getElementById('today-date');
@@ -397,6 +407,35 @@ window.App = {
 
                 if (elGoal && profile.weightGoalKg) {
                     elGoal.textContent = `${profile.weightGoalKg} kg`;
+                }
+
+                // Progresso até a meta (redesign 2026)
+                const startKg = parseFloat(profile.startWeight) || (weights[0] && weights[0].weightKg);
+                const goalKg = parseFloat(profile.weightGoalKg || profile.targetWeight);
+                const elProg = document.getElementById('today-weight-progress');
+                const elStart = document.getElementById('today-weight-start');
+                const elPct = document.getElementById('today-weight-pct');
+                if (startKg && goalKg && startKg !== goalKg) {
+                    const pct = Math.max(0, Math.min(100, ((startKg - latest.weightKg) / (startKg - goalKg)) * 100));
+                    if (elProg) elProg.style.width = `${pct.toFixed(0)}%`;
+                    if (elStart) elStart.textContent = `Início ${startKg.toFixed(1)} kg`;
+                    if (elPct) elPct.textContent = `${pct.toFixed(0)}% da meta`;
+                } else {
+                    if (elProg) elProg.parentElement.style.display = 'none';
+                }
+
+                // IMC: quanto falta para a faixa saudável
+                const elBmiHint = document.getElementById('bmi-hint');
+                if (elBmiHint && profile.heightCm) {
+                    const h = profile.heightCm / 100;
+                    if (latest.bmi >= 25) {
+                        const falta = latest.weightKg - 24.9 * h * h;
+                        elBmiHint.textContent = `Faltam ${falta.toFixed(1)} kg para a faixa saudável`;
+                    } else if (latest.bmi >= 18.5) {
+                        elBmiHint.textContent = 'Dentro da faixa saudável';
+                    } else {
+                        elBmiHint.textContent = '';
+                    }
                 }
             }
 
@@ -505,8 +544,24 @@ window.App = {
             badge.style.backgroundColor = ''; // Reset inline style from empty state
             badge.style.color = '';
             text.textContent = analysis.reason;
-            if (label) label.textContent = `Análise Clínica (${analysis.zone.label})`;
-            if (icon) icon.style.color = 'var(--success)';
+            if (label) label.textContent = `Análise Clínica`;
+            label && (label.title = analysis.zone.label);
+            let zoneEl = document.getElementById('clinical-zone');
+            if (!zoneEl && label) {
+                zoneEl = document.createElement('span');
+                zoneEl.id = 'clinical-zone';
+                zoneEl.className = 'clinical-zone-v26';
+                label.insertAdjacentElement('afterend', zoneEl);
+            }
+            if (zoneEl) { zoneEl.textContent = analysis.zone.label; zoneEl.className = `clinical-zone-v26 tone-${analysis.zone.color}`; }
+            const isGood = analysis.zone.color === 'success' || analysis.zone.color === 'info';
+            if (icon) {
+                icon.style.color = '';
+                const use = icon.querySelector('use');
+                if (use) use.setAttribute('href', isGood ? '#icon-check' : '#icon-alert-triangle');
+            }
+            const tile = document.getElementById('clinical-icon-tile');
+            if (tile) tile.className = `clinical-icon-tile-v26 tone-${analysis.zone.color}`;
 
             card.hidden = false;
         }

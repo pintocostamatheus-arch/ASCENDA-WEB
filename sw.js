@@ -1,5 +1,5 @@
 // Versão centralizada em js/version.js — só edite lá ao fazer deploy
-// FORCED UPDATE: 1.2.15
+// FORCED UPDATE: 1.2.16
 importScripts('/js/version.js');
 const CACHE_NAME = 'ascenda-v' + (self.CACHE_VERSION || '1');
 const ASSETS = [
@@ -14,6 +14,7 @@ const ASSETS = [
   '/css/custom-components.css',
   '/css/layout.css',
   '/css/mobile.css',
+  '/css/redesign-2026.css',
   '/css/v12-updates.css',
   '/css/onboarding.css',
   '/css/help-tab.css',
